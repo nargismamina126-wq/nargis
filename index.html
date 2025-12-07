@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мамина Наргис - Мастер маникюра</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #d4a574;
+            --dark: #1a1a1a;
+            --light: #f5f5f5;
+            --text: #2d2d2d;
+            --accent: #c9915f;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        nav a {
+            margin-left: 2.5rem;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #faf8f3 0%, #f5f1eb 100%);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3);
+        }
+
+        .cta-button:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(212, 165, 116, 0.4);
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            background: white;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .about-content p {
+            font-size: 1.05rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            box-shadow: 0 20px 60px rgba(212, 165, 116, 0.2);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, #faf8f3 0%, #f5f1eb 100%);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--dark);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Advantages Section */
+        .advantages {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .advantages-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .advantage-item {
+            padding: 2rem;
+            background: linear-gradient(135deg, #faf8f3 0%, #f5f1eb 100%);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .advantage-item:hover {
+            background: linear-gradient(135deg, #f5f1eb 0%, #faf8f3 100%);
+            padding-left: 2.5rem;
+        }
+
+        .advantage-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .advantage-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+
+        .advantage-item p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, #faf8f3 0%, #f5f1eb 100%);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .gallery-item {
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            background: var(--dark);
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .contact-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item p {
+            font-size: 1.05rem;
+            color: #ddd;
+        }
+
+        .cta-button-light {
+            background: var(--primary);
+            color: white;
+        }
+
+        .cta-button-light:hover {
+            background: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: #0f0f0f;
+            color: #999;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+                padding: 4rem 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">✨ Мамина Наргис</div>
+        <nav>
+            <a href="#about">Обо мне</a>
+            <a href="#services">Услуги</a>
+            <a href="#advantages">Преимущества</a>
+            <a href="#gallery">Галерея</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Мамина Наргис</h1>
+            <p class="subtitle">Профессиональный мастер маникюра</p>
+            <p>Создаю идеальный дизайн ногтей, который подчеркнет вашу индивидуальность и стиль</p>
+            <button class="cta-button">Записаться на услугу</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <h2>Обо мне</h2>
+            <p>Я мастер маникюра с 8-летним опытом в индустрии красоты. За эти годы я помогла тысячам женщин почувствовать себя более уверенно и прекрасно.</p>
+            <p>Мой подход — это сочетание профессионализма, творчества и заботы о здоровье ваших ногтей. Я постоянно совершенствую свои навыки и слежу за самыми новыми трендами в nail-дизайне.</p>
+            <p>Для меня каждый клиент — это возможность создать что-то особенное и уникальное.</p>
+        </div>
+        <div class="about-image">
+            👩‍💼 Мамина Наргис
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Мои услуги</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">💅</div>
+                <h3>Маникюр</h3>
+                <p>Классический маникюр с полной подготовкой ногтей, обработкой кутикулы и покрытием лака высочайшего качества.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>Гель-лак</h3>
+                <p>Стойкое покрытие гель-лаком, которое держится до 3 недель и сохраняет идеальный блеск и цвет.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Nail-дизайн</h3>
+                <p>Авторский дизайн ногтей: от минимализма до ярких композиций. Воплощу любую вашу идею в жизнь.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💎</div>
+                <h3>Наращивание</h3>
+                <p>Профессиональное наращивание ногтей с использованием качественных материалов и инновационных техник.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🌺</div>
+                <h3>Укрепление</h3>
+                <p>Процедуры укрепления и восстановления ногтей для их здоровья и красоты.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">👑</div>
+                <h3>VIP-пакеты</h3>
+                <p>Премиум-услуги с расслабляющим массажем рук, косметическими масками и полным уходом.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section class="advantages" id="advantages">
+        <div class="advantages-container">
+            <h2 class="section-title">Почему выбирают мой сервис</h2>
+            <div class="advantages-grid">
+                <div class="advantage-item">
+                    <div class="advantage-number">1</div>
+                    <h4>Премиум материалы</h4>
+                    <p>Использую только проверенные бренды: OPI, CND, Gelish. Никаких дешевых аналогов — только качество.</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-number">2</div>
+                    <h4>Стерильность</h4>
+                    <p>Все инструменты проходят строгую дезинфекцию. Каждый клиент получает новые одноразовые материалы.</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-number">3</div>
+                    <h4>Творческий подход</h4>
+                    <p>Не просто наносу лак — создаю произведение искусства. Каждый дизайн уникален и отражает вашу личность.</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-number">4</div>
+                    <h4>Опыт и знания</h4>
+                    <p>8 лет практики, постоянное обучение на мастер-классах, сертификация от ведущих школ маникюра.</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-number">5</div>
+                    <h4>Забота о здоровье</h4>
+                    <p>Специалист по уходу за ногтями. Даю рекомендации по укреплению и профилактике заболеваний ногтей.</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-number">6</div>
+                    <h4>Скорость и качество</h4>
+                    <p>Быстрое выполнение услуг без ущерба качеству. Вы уйдете довольны уже за 1-2 часа.</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-number">7</div>
+                    <h4>Уют и комфорт</h4>
+                    <p>Кабинет оборудован удобной мебелью, приятным интерьером и спокойной музыкой для расслабления.</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-number">8</div>
+                    <h4>Индивидуальный подход</h4>
+                    <p>Слушаю и понимаю ваши пожелания. Помогу выбрать идеальный цвет и дизайн под ваш стиль и событие.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title">Мои работы</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">🌸 Классический французский маникюр</div>
+            <div class="gallery-item">💄 Яркий летний дизайн</div>
+            <div class="gallery-item">❄️ Зимние узоры со стразами</div>
+            <div class="gallery-item">🌙 Минималистичный лунный маникюр</div>
+            <div class="gallery-item">🦋 Дизайн с бабочками и цветами</div>
+            <div class="gallery-item">✨ Блестящий праздничный дизайн</div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Свяжитесь со мной</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h4>📞 Телефон</h4>
+                <p>+7 (999) 123-45-67</p>
+            </div>
+            <div class="contact-item">
+                <h4>📍 Адрес</h4>
+                <p>г. Москва, ул. Центральная, 15</p>
+            </div>
+            <div class="contact-item">
+                <h4>⏰ График</h4>
+                <p>Пн-Вс: 10:00 - 20:00</p>
+            </div>
+        </div>
+        <button class="cta-button cta-button-light">Записаться онлайн</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Мамина Наргис - Профессиональный маникюр. Все права защищены.</p>
+    </footer>
+</body>
+</html>
